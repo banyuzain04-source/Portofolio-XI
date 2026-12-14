@@ -1,0 +1,152 @@
+.yp-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  padding: clamp(20px, 5vw, 72px);
+  background: #f8f7f2;
+  color: #171717;
+  font-family: 'Space Mono', monospace;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+.yp-loader__header,
+.yp-loader__footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.yp-loader__header {
+  min-height: 36px;
+  font-size: clamp(9px, 1vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.yp-loader__brand,
+.yp-loader__status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.yp-loader__mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 2px solid #171717;
+  background: #ffd43b;
+  color: #171717;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  letter-spacing: -0.08em;
+}
+
+.yp-loader__status {
+  gap: 18px;
+  white-space: nowrap;
+}
+
+.yp-loader__counter {
+  font-variant-numeric: tabular-nums;
+}
+
+.yp-loader__rule {
+  position: absolute;
+  top: calc(clamp(20px, 5vw, 72px) + 52px);
+  right: clamp(20px, 5vw, 72px);
+  left: clamp(20px, 5vw, 72px);
+  height: 2px;
+  transform-origin: left center;
+  background: #171717;
+}
+
+.yp-loader__stage {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+}
+
+.yp-loader__name {
+  position: absolute;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0.12em 0.16em 0.18em;
+  color: #171717;
+  font-family: 'Syne', 'Arial Black', sans-serif;
+  font-size: clamp(3rem, 15vw, 12rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.095em;
+  white-space: nowrap;
+  visibility: hidden;
+  will-change: transform, opacity, clip-path;
+}
+
+.yp-loader__char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.yp-loader__footer {
+  min-height: 28px;
+  padding-bottom: 12px;
+  font-size: clamp(8px, 0.9vw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.yp-loader__motto {
+  white-space: nowrap;
+}
+
+.yp-loader__progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: #ffd43b;
+  border-top: 1px solid #171717;
+  border-bottom: 1px solid #171717;
+}
+
+@media (max-width: 600px) {
+  .yp-loader__header {
+    gap: 8px;
+    font-size: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .yp-loader__brand {
+    gap: 7px;
+  }
+
+  .yp-loader__status {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+  }
+
+  .yp-loader__name {
+    font-size: clamp(3rem, 17vw, 6.5rem);
+  }
+
+  .yp-loader__footer {
+    font-size: 8px;
+    letter-spacing: 0.025em;
+  }
+}
